@@ -2,7 +2,6 @@ package com.thm.gw.services.impls;
 
 import com.thm.gw.dtos.reservation.ReservationDTO;
 import com.thm.gw.entities.Client;
-import com.thm.gw.entities.Owner;
 import com.thm.gw.entities.Reservation;
 import com.thm.gw.enums.ReservationStatus;
 import com.thm.gw.exceptions.NotAllowedException;
@@ -54,12 +53,21 @@ public class ReservationServiceImpl implements IReservationService {
 
     @Override
     public ReservationDTO getReservationByIdAndClientId(Long id) {
-        Owner currentUser = authService.getAuthenticatedOwner();
+        Client currentUser = authService.getAuthenticatedClient();
 
         Reservation reservation = reservationRepository.findByIdAndClientId(id, currentUser.getId())
                 .orElseThrow(ReservationNotFoundException::new);
 
         return reservationMapper.fromEntity(reservation);
+    }
+
+    @Override
+    public List<ReservationDTO> getMyReservations() {
+        Client client = authService.getAuthenticatedClient();
+
+        return reservationRepository.findAllByClientId(client.getId()).stream()
+                .map(reservationMapper::fromEntity)
+                .toList();
     }
 
     @Override

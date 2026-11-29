@@ -25,10 +25,9 @@ public class ReservationController {
         return ResponseEntity.ok(reservationService.getReservationByIdAndClientId(id));
     }
 
-    @PreAuthorize("hasAuthority('OWNER')")
-    @GetMapping("/service/{id:^[0-9]+$}")
-    public ResponseEntity<List<ReservationDTO>> getAllByServiceId(@PathVariable Long id) {
-        return ResponseEntity.ok(reservationService.getAllByServiceId(id));
+    @GetMapping
+    public ResponseEntity<List<ReservationDTO>> getMyReservations() {
+        return ResponseEntity.ok(reservationService.getMyReservations());
     }
 
     @PostMapping

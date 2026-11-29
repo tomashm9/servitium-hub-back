@@ -24,11 +24,18 @@ public interface IReservationService {
     ReservationDTO getReservationById(Long id);
 
     /**
-     * Retrieves an reservation by its unique identifier and the client's id.
+     * Retrieves a reservation by its unique identifier and the client's id.
      * @param id the unique identifier of the reservation.
      * @return the Reservation object corresponding to the specified id.
      */
     ReservationDTO getReservationByIdAndClientId(Long id);
+
+    /**
+     * Retrieves all reservations belonging to the authenticated client.
+     *
+     * @return the client's reservations, or an empty list if they have none
+     */
+    List<ReservationDTO> getMyReservations();
 
     /**
      * Adds a new reservation.
@@ -58,7 +65,7 @@ public interface IReservationService {
     ReservationDTO cancelReservation(Long id);
 
     /**
-     * Triggers the status of an reservation.
+     * Triggers the status of a reservation.
      * @param id the unique identifier of the reservation.
      * @param form the ReservationStatus object containing the new status.
      * @return the updated Reservation object.
