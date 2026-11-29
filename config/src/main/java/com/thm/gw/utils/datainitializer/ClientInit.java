@@ -29,16 +29,7 @@ public class ClientInit implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        List<Role> userRoles = roleRepository.findAll();
-
-        Role adminRole = userRoles.stream()
-                .filter(role -> role.getName().equals(Constants.ADMIN_ROLE))
-                .findFirst()
-                .orElseThrow();
-
-        Role clientRole = userRoles.stream()
-                .filter(role -> role.getName().equals(Constants.CLIENT_ROLE))
-                .findFirst()
+        Role clientRole = roleRepository.findByName(Constants.CLIENT_ROLE)
                 .orElseThrow();
 
         Client client1 = new Client();
@@ -51,7 +42,7 @@ public class ClientInit implements CommandLineRunner {
         client1.setContactEmail("contact1@example.com");
         client1.setGender(Gender.M);
         client1.setBirthDate(LocalDate.of(1995, 4, 3));
-        client1.setRoles(Set.of(adminRole));
+        client1.setRoles(Set.of(clientRole));
 
         Client client2 = new Client();
         client2.setEmail("client2@example.com");
