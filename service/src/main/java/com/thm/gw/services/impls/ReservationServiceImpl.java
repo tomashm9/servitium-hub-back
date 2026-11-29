@@ -20,7 +20,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -77,9 +76,7 @@ public class ReservationServiceImpl implements IReservationService {
         com.thm.gw.entities.Service service = serviceRepository.findById(form.serviceId())
                 .orElseThrow(ServiceNotFoundException::new);
 
-        LocalDateTime reservationDate = LocalDateTime.now();
-
-        Reservation reservation = reservationMapper.toEntity(reservationDate, client, service, ReservationStatus.PENDING);
+        Reservation reservation = reservationMapper.toEntity(form.date(), client, service, ReservationStatus.PENDING);
 
         return reservationMapper.fromEntity(reservationRepository.save(reservation));
     }
