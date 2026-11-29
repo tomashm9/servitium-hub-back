@@ -14,6 +14,9 @@ public interface IReservationRepository extends JpaRepository<Reservation, Long>
     @Query("SELECT r FROM Reservation r WHERE r.service.id = :serviceId")
     List<Reservation> findAllByServiceId(Long serviceId);
 
+    @Query("SELECT r FROM Reservation r WHERE r.client.id = :clientId")
+    List<Reservation> findAllByClientId(Long clientId);
+
     @Query("SELECT r FROM Reservation r WHERE r.id = :id AND r.client.id = :clientId")
     Optional<Reservation> findByIdAndClientId(Long id, Long clientId);
 

@@ -9,6 +9,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/admin/v1/reservations")
@@ -20,6 +22,11 @@ public class AdminReservationController {
     @GetMapping("{id:^[0-9]+$}")
     public ResponseEntity<ReservationDTO> getReservationById(@PathVariable Long id) {
         return ResponseEntity.ok(reservationService.getReservationById(id));
+    }
+
+    @GetMapping("/service/{id:^[0-9]+$}")
+    public ResponseEntity<List<ReservationDTO>> getAllByServiceId(@PathVariable Long id) {
+        return ResponseEntity.ok(reservationService.getAllByServiceId(id));
     }
 
     @PatchMapping("/{id:^[0-9]+$}")
