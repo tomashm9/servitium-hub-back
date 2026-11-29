@@ -26,6 +26,9 @@ public class RoleInit implements CommandLineRunner {
                 new Role(Constants.CLIENT_ROLE, "Client")
         );
 
-        roleRepository.saveAll(roles);
+        List<Role> missingRoles = roles.stream()
+                .filter(role -> roleRepository.findByName(role.getName()).isEmpty())
+                .toList();
+        roleRepository.saveAll(missingRoles);
     }
 }

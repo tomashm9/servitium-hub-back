@@ -5,6 +5,7 @@ import com.thm.gw.entities.Role;
 import com.thm.gw.enums.Gender;
 import com.thm.gw.repositories.IClientRepository;
 import com.thm.gw.repositories.IRoleRepository;
+import com.thm.gw.repositories.IUserRepository;
 import com.thm.gw.utils.Constants;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
@@ -23,6 +24,7 @@ public class ClientInit implements CommandLineRunner {
 
     private final IClientRepository clientRepository;
     private final IRoleRepository roleRepository;
+    private final IUserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
     @Override
@@ -64,6 +66,9 @@ public class ClientInit implements CommandLineRunner {
 
         List<Client> clients = List.of(client1, client2);
 
-        clientRepository.saveAll(clients);
+        List<Client> missingClients = clients.stream()
+                .filter(client -> userRepository.findByEmail(client.getEmail()).isEmpty())
+                .toList();
+        clientRepository.saveAll(missingClients);
     }
 }
